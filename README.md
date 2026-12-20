@@ -1,5 +1,13 @@
 # Predicting Loan Default Risk – LendingClub (2007–2018)
 
+[Run the exposure example](exposure.py) · [Check the assumptions](test_exposure.py)
+
+**Can the highest event rate and the largest dollar exposure occur in different grades?** Run `python exposure.py` followed by `python -m unittest -v` with Python 3.10+. In this invented example, Grade G has a 50% event rate, yet the larger Grade D segment has the largest exposure above a balance-weighted benchmark. The tests check that the segment differences sum to zero before rounding.
+
+For this illustration, each loan within a segment has the same balance. Estimated exposure equals balance × event rate × assumed loss fraction. The example explains the mechanism. Reproducing the historical estimates below would require the underlying loan-level data and modelling pipeline.
+
+## Original team study
+
 **Where is the money at risk?** Default rates alone point to small, very risky segments. Dollar exposure tells a different story: the biggest losses sit in large, moderately risky segments. This project measures risk in dollars, not only in percentages, and builds a default model evaluated the way a lender would use it.
 
 Team project (4 people). Summary below, with my part described at the end.
